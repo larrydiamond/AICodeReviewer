@@ -1,24 +1,24 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:28f919dffcd70e8268e89b7c8999e9a6b110ae3db35a6ca37a30657988d77f2c",
+  "pageVersion": "sha256:8567f4fb0174d268f3c32d927e84528e97309104f67879cf1167d46cd7fc37e0",
   "claims": [
     {
       "id": "claim_fc0d2a04e5cc4dfea4b59757d5a8f2ea",
-      "statement": "The SimpleOpenAI client targets Ollama at http://localhost:11434 with placeholder \"ollama\" API key, organization and project values.",
+      "statement": "The LangChain4j OpenAiChatModel targets Ollama at http://localhost:11434/v1 with a placeholder \"ollama\" API key and gemma2 as the default model name.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L57-L62",
-          "version": "repo-lines-v1:sha256:98e35c682daec02f7814488afb161af823ffce86311b8510b250cd77047cd410:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhlY2EzYzZiYTg3N2I4ZGM3N2ZjNjdlZWFmMWY4ZGQ2ODc5YzQ5ZDgwM2I3YmQyMDRiODU3MDA3MjRkM2MxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ0YWNhNWEzNTg4ODQ1YzU1YzY0YjZmZTU1MWQ1NjkyMjk3ZjZiMGFmY2QxOTU3MTAzMTFjYzliMDRkYTcwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFmYjA4NjA5NTJjMTBmZTVjNDkzYTRlOGY5NTc0ODk1NmVjMDkzNDdhOTE4OGI5MTA0NmI4ODM1YjFkMDJlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZlNjc4ZGYzYWMzN2NmMTViODNmZDBkODg2MTVjMjYxNDMwZDJjMmNhZjAzMmIyYTY5ZGRmNWIxNDM0ODBmOSJ9"
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L55-L60",
+          "version": "repo-lines-v1:sha256:e4b16de5ae22a62fd478c9f97b585fb062309314fba0f11cb132772df78d60cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE0YThmZWI0NDMzNmU0YjczMDU5YzQ1YWY3ZGQ0YzM4ZGFiOGRkN2MzZDYxMzc2ZTBlZGIzZjAwNzllMzMxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ0YWNhNWEzNTg4ODQ1YzU1YzY0YjZmZTU1MWQ1NjkyMjk3ZjZiMGFmY2QxOTU3MTAzMTFjYzliMDRkYTcwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFmYjA4NjA5NTJjMTBmZTVjNDkzYTRlOGY5NTc0ODk1NmVjMDkzNDdhOTE4OGI5MTA0NmI4ODM1YjFkMDJlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZlNjc4ZGYzYWMzN2NmMTViODNmZDBkODg2MTVjMjYxNDMwZDJjMmNhZjAzMmIyYTY5ZGRmNWIxNDM0ODBmOSJ9"
         }
       ]
     },
     {
       "id": "claim_819065c5b09d4e2e82ebbd86bd38e656",
-      "statement": "Every chat helper sends requests with temperature 0.0 and maxCompletionTokens -1, blocks on join(), and returns the first content of the response.",
+      "statement": "Every chat helper delegates to a shared chat method that sets the per-request model name and temperature 0.0 with no token limit, calls ChatModel.chat synchronously, and returns the AI message text.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L161-L266",
-          "version": "repo-lines-v1:sha256:e5c6f4c0fb1987eecaaf8c26e75df3a0fc1595437abdfa8a8d6315b576a24d94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4ZjA1NDY4ZTRhYmJjYmFlODE0Y2ZkMTQwODZmZTM5Y2U5MzRjY2Y1NGJmNDM4ZmNkZjRkZmZhNzE1YmEzMzFkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhODNjYzY1NzNlOTMwOGQwNWI0NjlmNTEwNjA5Y2M2OWRkYTIwMDE1MmUwZWNkZGE5MjY0ODJhOGE5ODczZDRhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjM2FhMTg0MmVlZTJjNTg5OGMwODgwZTRkY2E1YzkyMjQ0OWVlNGI3ZDUwNjlmMmE3OWI1OTlmYmJlOGQwMjZmIn0"
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L159-L209",
+          "version": "repo-lines-v1:sha256:6a9694dfa43434b0e702ad1f1285bd4a0abca1d3e87052336d2b2e3b66b8e3dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMTA2OTYwNzExM2NjYzQ5YTgwMGFiYjBhYjRlMWM2MGExNGNlNDA2MTBkYzhhOGNjMWVmYmNiZjllNzQ1YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4M2NjNjU3M2U5MzA4ZDA1YjQ2OWY1MTA2MDljYzY5ZGRhMjAwMTUyZTBlY2RkYTkyNjQ4MmE4YTk4NzNkNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4ZTNhMmE3MGM4NDQyYzZlMTM2NDBkYjRlZDkyZjdlYTA4ZWZkYWIzYjMwNGJkMDU0OWJjNzNkODVjYzg2ZTgifQ"
         }
       ]
     },
@@ -27,8 +27,8 @@
       "statement": "userMessageOnly and systemUserMessage do not catch exceptions, while the image and text-attachment helpers catch Exception, log at SEVERE and return an empty string.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L161-L266",
-          "version": "repo-lines-v1:sha256:e5c6f4c0fb1987eecaaf8c26e75df3a0fc1595437abdfa8a8d6315b576a24d94:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4ZjA1NDY4ZTRhYmJjYmFlODE0Y2ZkMTQwODZmZTM5Y2U5MzRjY2Y1NGJmNDM4ZmNkZjRkZmZhNzE1YmEzMzFkIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhODNjYzY1NzNlOTMwOGQwNWI0NjlmNTEwNjA5Y2M2OWRkYTIwMDE1MmUwZWNkZGE5MjY0ODJhOGE5ODczZDRhIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjM2FhMTg0MmVlZTJjNTg5OGMwODgwZTRkY2E1YzkyMjQ0OWVlNGI3ZDUwNjlmMmE3OWI1OTlmYmJlOGQwMjZmIn0"
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L159-L200",
+          "version": "repo-lines-v1:sha256:6bae4ee6a58a71e12d8cbecc6d6b79d8380d57fe715317dff403161c0c2b2efa:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMTA2OTYwNzExM2NjYzQ5YTgwMGFiYjBhYjRlMWM2MGExNGNlNDA2MTBkYzhhOGNjMWVmYmNiZjllNzQ1YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4M2NjNjU3M2U5MzA4ZDA1YjQ2OWY1MTA2MDljYzY5ZGRhMjAwMTUyZTBlY2RkYTkyNjQ4MmE4YTk4NzNkNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNmVlMmQ5MWQ1Mzk3NzFiODE3YzM2ZDQ3YTAyYzk0MzdkYTViNjU3MDJmMWVkY2ZkMzdhOWQwODk4MTU1NzYifQ"
         }
       ]
     },
@@ -37,15 +37,15 @@
       "statement": "The model catalog uses gemma2, llama3.1 and llama3.2 as text models and qwen2.5-coder, falcon3 and gemma2 as coding reviewers, with deepseek-r1 defined but commented out of the reviewer list.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L43-L51",
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L41-L49",
           "version": "repo-lines-v1:sha256:db7008fe5e7a6f3ab7421e3a761ff633ce089e03d96eff82cd334e50f980b6ad:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWI2OTc4N2RjMGIwMDkzYTk5ZWY1ZWRkNjUwOGQ5NzRlZjBlOGU5NmYzZDBlNzk3MDYyNTIyZjAxYzY3MGE3ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZjMTZhZDNmNTFlNjU3YjcwZTU2MmM5MzNjY2QxNzM3MjhlM2MyYjc1MzQ2ODFiZjE2ZTFjNmNmMTc2NjI1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTNlMmRlMTBiN2U2MmQ3N2Q5NmM3YjIwYWJkZjliMTRmYTg5OTM5ZDc2YTk5YWM0ODU1NzZkM2VmMDBmMzI1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWYwYjEyZTVkZTgxOGIzN2JmM2I4YmUzOWVkZjk3ZWY1NzA4ZWE3ZTczY2JkYjkzNjRhNjQ0ZWNmNjBlZjc4OSJ9"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L65-L68",
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L63-L66",
           "version": "repo-lines-v1:sha256:5902b3c39048d58e42388204751e5560a1219c12bc7e4fc06c80b40c956d6f46:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc3NjczYzg4NWY3OTI2NDYyZTdhN2MwNjM4OTkzYzQwYTVmMDQyYjA4NTczODIzMjM5OTM5OTQ1OGY4MTliYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAyN2NmZWVmYjI0ZDA5NWExMTgxYzhiMDQ1MmQ2ZjY2OTA2MWVlMGE2ZDYzOTRkMTQxNzQ5ZTUyMDU4NmQ3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTllOTRjNzE0YWRiNjBiMGFlNDUyMTlkYmFjZjNlM2I3ZjE5ODc0NWUwYzFhODk1ZjQwNjE1OTg4NDRjMTg2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc4MWE1MjgxYTQ0NzllNGU4MTM3YjU5MzBkN2EzZDQ5YTIxYTBiNjM2YzhkZGQ3OGI3MmFhYTU4MWE3NTk1MCJ9"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L96-L100",
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L94-L98",
           "version": "repo-lines-v1:sha256:97f9efe8487e3419c05ce4ec2a91565f2dd20f05f619ca20aa332858f5cb08fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc1ZWMzOWMzM2MwOGY1MjhhOWNjZmY3NjU1N2UxNjE0OTNiZWY5MTIxZDBkMTYyZTU4MGZiZmJkYzZhMzlkOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E5NzA5ZDVjZjU3ODNmYjVkMTRlNmZmNTNmNTM4YjFiYzljZjBjYmQ5OGMwMzk2NzI2NjAwMTk1Y2M2ZTk2NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmEyNzBhN2EyNTg5YTIzMmFmYmNiMzU5M2FlNzc3YjI4N2VhNTcwODExMjZiNDM0MmZlYzkyNGI2ZmI4YzE4ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZmODZiYmZiMTFkZjUwZWNjODQwOTQ3OTdmOGVjNDM4NmU1NmE2NjljYWFhYTg3ZDNjNTMyNGRmZmJmZWZmNiJ9"
         }
       ]
@@ -55,7 +55,7 @@
       "statement": "readDirectoryTreeToString walks directories breadth-first but ignores its extension parameter, filtering only .java files, and joins lines with an empty separator.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L288-L316",
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L248-L276",
           "version": "repo-lines-v1:sha256:1e2f456d0cdc7fe5617ca20b6175fae6fc3f74fac90731c6a9d1bdb54b70aa32:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwODIzYzViOWY0ZmE2YjdmYmY5OTFiYWExZDlkYjgxYWY1NDRkMTg0NjY4ZGRjOTlhNWU4Y2QwNDNiYTFlYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkwNzlhM2NlMmI5Y2YyMzU3OTU2MmQwOGI0NTVlNWIzMjU1YmZmMmE5NTQ0M2RiZGE2M2Y0MWQ3ZmFlOGNjOGQifQ"
         }
       ]
@@ -65,18 +65,28 @@
       "statement": "PDF text and HTML extraction helpers use PDFBox and return an empty string on IOException; none of the PDF, image, attachment or directory helpers are invoked by run().",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L268-L286",
-          "version": "repo-lines-v1:sha256:63087ec4377fe1306d8c332099cf584f9d97bb9f6a78ff8133b98a4e38248e73:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlYTJiY2ViMzE4YTE4MzNkZmU5NmQyNjExMDMzYWU0MzQyYTkyNjU3ODhmNzgyYmE3ODMxNDIxZWQyZGJhNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmYmUzYWFmZWY2NWM4OWZiNTE1MmEwYWUxZGJmODYzZmYwMWQ3NzFmOTNiNWNkZjBiMTE2NWY2MTZjZTRlMWEifQ"
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L228-L246",
+          "version": "repo-lines-v1:sha256:63087ec4377fe1306d8c332099cf584f9d97bb9f6a78ff8133b98a4e38248e73:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlYTJiY2ViMzE4YTE4MzNkZmU5NmQyNjExMDMzYWU0MzQyYTkyNjU3ODhmNzgyYmE3ODMxNDIxZWQyZGJhNTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4MDg4M2RjYzQ1NWNiNGUwODk3NDkxNzMwZmVhYmQzOWM3MTRhYTRmYTUzZTc4MzA1YThkN2ViMWQyZjYxZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmYmUzYWFmZWY2NWM4OWZiNTE1MmEwYWUxZGJmODYzZmYwMWQ3NzFmOTNiNWNkZjBiMTE2NWY2MTZjZTRlMWEifQ"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L53-L159",
-          "version": "repo-lines-v1:sha256:2bafb19af67ad330e82db2c4cd90f05362912634acbd7c75087cf4acafa7fc7a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZGMyYjMxMWFiZTg3NTcyZThhN2NjMGQ5OTZhNjU4NDQwNzZlNTIzMmQyMWI3YTg1NDc1ZjliNDA1NWI3NDkyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmYTBhYjk1MTRmYzk0NDIzZmE1MTY5ZWFhMjAzMTczY2Q1OWE5MDhlNjM5OWIyMjY2ZTlkMjNjNDA2OTcwZmEzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhNjhlMDM3YmYzNTU3NGFiMmM5MmNhN2MwMDQ5NzJkZmRiYTQ4NWY2YWM4YzYwMjA1MjljZWI0YzUyMjc5NmY5In0"
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L51-L157",
+          "version": "repo-lines-v1:sha256:d1160dd7dc64616e0a05f4c2af36878440c8cf2dd58b4af8c68db450a6bde9d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlZGMyYjMxMWFiZTg3NTcyZThhN2NjMGQ5OTZhNjU4NDQwNzZlNTIzMmQyMWI3YTg1NDc1ZjliNDA1NWI3NDkyIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0ODkzZjQwZTM3ODFlYjg5NmM4MmQwNDZhMDgwNjdhMTFlMzVjZGYyZjFkZmFmMjZmZWE5MGI4ZGI2Njc2NDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmYTBhYjk1MTRmYzk0NDIzZmE1MTY5ZWFhMjAzMTczY2Q1OWE5MDhlNjM5OWIyMjY2ZTlkMjNjNDA2OTcwZmEzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjZWVkMWI5MjFlZGJmMjE1MTkwZWM2NzQ0MmVhM2U2Y2M1ODk1YWQyNzkyZTkwNDI0YzAwMzNiNWNlZTg5ZjVhIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_71287771888945c391e05aa9e2011a4d",
+      "statement": "Images are Base64-encoded from disk into LangChain4j ImageContent with a MIME type derived from the file extension (jpeg, gif, webp), defaulting to image/png.",
+      "evidence": [
+        {
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L211-L226",
+          "version": "repo-lines-v1:sha256:717b7f9164123a958500d562128cee6c15c6dde0009d3cc7a83ad1433680fd88:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMjBiYzZlNmJmMzZhYzA4ZmJhNTg0ODdiYzRkZDE4OTIxMzdkNDVlMjVjYzRmYzEyZjNiZjlhOGM3ODc0ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYTRjYzI0YmE3ZDRjNWQ5NTdjYTczNWFiZWRiMDAxMjk3YTRlMWExODVkZDZjYzY5MDY3YmNmODY5ZjczZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzYWExODQyZWVlMmM1ODk4YzA4ODBlNGRjYTVjOTIyNDQ5ZWU0YjdkNTA2OWYyYTc5YjU5OWZiYmU4ZDAyNmYifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-11-06T02:25:40.585Z"
+    "at": "2026-12-23T01:47:40.038Z"
   }
 }

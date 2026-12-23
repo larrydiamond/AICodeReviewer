@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:eedff0e2aca7a4f31b873913a01639ba917734a379b96901bd86efcedf6dd0bb",
+  "pageVersion": "sha256:ad0f147188e53263cffec11c203583782f94a58524e97b38731e9464588b2448",
   "claims": [
     {
       "id": "claim_91cb423dffb84fe39a6376473fa668d0",
       "statement": "DliApplicationTests loads the Spring context under the test profile, which excludes the App runner, so it requires neither a file argument nor Ollama.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L39-L42",
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L37-L40",
           "version": "repo-lines-v1:sha256:97ab874cbbcb4d2f9c20a9efe6e744057e05ced309688cbdf772a22dd0b0768d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDY3Yzc1YTYwNTAzZThmNWQxZGZiNDJhOTNmODIyYTIxMmU5MzRmNjhjZDJkMzYwOWZkYjAxMTkyNjNiODAwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTA1NWU5MTUzODk4MTIwYjhiZGUzNjQ0MDEzM2RhZTY3NzVmYWE4NjZiYzc5ZDQ4MGMzNWNjNWIzNWRhOGM4OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzU5OWFjODkyMzFjMjMxNDJkNDMzZmQ1OTcxZjZmYWNjYzIxNDZkOTRmMDU3NDIwZDhkM2MyYTM1NjEwMGNiNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjk0MTUyNDdlZjViMjEwZTlkM2E4OTk3OGViOWMwNzhmYjFmZWJlZTE2M2NmZTI3Njg5Njk0MWQwY2I0MGIyNiJ9"
         },
         {
@@ -32,11 +32,11 @@
     },
     {
       "id": "claim_d841fb57231d4487ba4a459a4dbc7790",
-      "statement": "The integration test calls Ollama's /v1/chat/completions directly over HttpClient instead of simple-openai so that the reasoning field is captured, and asserts on reasoning plus content.",
+      "statement": "The integration test calls Ollama's /v1/chat/completions directly over HttpClient instead of the app's LangChain4j client so that Ollama's reasoning field is captured, and asserts on reasoning plus content.",
       "evidence": [
         {
-          "resource": "repo://src/test/java/com/ldiamond/dli/examples/CodeReviewExamplesIT.java#L23-L26",
-          "version": "repo-lines-v1:sha256:a23ada970ba2d5669a857b056f8cb264d0eb96df3236d71a38cb902ded60f2ff:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2RlMmQ3MzUxNzM1NjczNmJmMzA1NTcyYzgxZTFjNGRkMTg4ZDUxZjJjNzMwYzdmMjdhMjVhYTYwM2FjMTM5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGYzMzAyZTcyNjNiMGZhNGU5NzI0ZjZlMjUxNmVjMDA0NWRhOTkyZjZiNzA3MGY4YWY3NzRjZjAwZjIxNGQzYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjkzYWFmOWVjM2E5NTFhZWI3MjBlNmQ2NmFmMTkzNGY4OGRjNzQxNjA1Y2IzZTJhZDkzNDZjOWYwYzE4OWNiNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWUwY2VkNjUyNDA5Mzk0Y2I0MmFlYzcyNzY1OTg2ZDZmZWI2MTQxZWNmNjNmZDdiOGM4NDUzYzBjYTQyYWUxNiJ9"
+          "resource": "repo://src/test/java/com/ldiamond/dli/examples/CodeReviewExamplesIT.java#L22-L26",
+          "version": "repo-lines-v1:sha256:eb11f4530bb9bb16c3cd38713b554df6b60c5ed9d59edd3f17a90e068874dbc3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM3NWM2NTdhOTQwMmYwM2ViYTBmYzMyMjk2YTBhYzE0MWM0NjNhYWI4MGZhYTQyZTAyNTc2YmMzMDY0Y2RmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWU5ZTdlN2QzZmQ5NmE2Zjk3ZTU5OGZkY2FkNjk5YmExM2Y1OWM1ZmY2MzljOTZmYzJiZWY1MmNkYzNhY2RkZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWUwY2VkNjUyNDA5Mzk0Y2I0MmFlYzcyNzY1OTg2ZDZmZWI2MTQxZWNmNjNmZDdiOGM4NDUzYzBjYTQyYWUxNiJ9"
         },
         {
           "resource": "repo://src/test/java/com/ldiamond/dli/examples/CodeReviewExamplesIT.java#L93-L102",
@@ -59,7 +59,7 @@
       "statement": "PIT mutation testing targets com.ldiamond.dli.* and excludes *IT classes and the integration group.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L58-L68",
+          "resource": "repo://build.gradle#L73-L83",
           "version": "repo-lines-v1:sha256:306fcf83aa3b14706dc40aa0a043662ee3b63e96b1431d30542c122e059486ff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYWJmNWQxOThjMmE4ODg3Njg4YzYwNGU0NzAzODg3ZTNmZTU2YmEwZjk2YzY3ZjI1NmU0ZjIyODlmMWI5ZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2Y2FjNDBjNTBiMDhjZjc5YTBhN2Q5NGNjNzdmMTJmZTA3NjM3OWM0YzQxM2RkNGI5MWU0NThkMzcwNDM3YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
@@ -77,10 +77,34 @@
           "version": "repo-file-v1:sha256:37a391b698c3ca61f3e8a87f0b0c8bd8a048b3ae2299fff95b60eb6ea2cddf41"
         }
       ]
+    },
+    {
+      "id": "claim_fbe1276294b044ef9ff239fc83ee5eef",
+      "statement": "AppChatWrappersTest unit-tests the chat helpers without Ollama by mocking LangChain4j's ChatModel, stubbing chat(ChatRequest) and capturing the request to verify model name, zero temperature and message content parts.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/dli/AppChatWrappersTest.java#L33-L65",
+          "version": "repo-lines-v1:sha256:cec916c8f76ff29130509c07c070a58ff26cebe4a77ff2290789a77d7dcf3da2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkYTc2NWFlYjFmZGU3MDI0NTRhMzNjNzMyMDUxZTQ3Y2JiODFjMjhmMDBmNWI1N2RiZjcxMjMzODM0Y2U1YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZDBiZGQ2M2U0ZDYyNzg3NTY3NTJjNDRkN2UyMWFkNDIzMjdjOTA3MGZmYzA3NGFhZjFiOWM0MTYzMTg2YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwODRhNGM5Nzk2ZGNiZGQxOWUzMjkxM2RlNmI0MjZkMDk3ZDQ5MzEzMzgxY2Q0YzZkMzc4YTRkZjg0OTYyZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3NmE1MTkyYjkyYTIzMjEyZTAxMDVkNDg4MjkxMDNhZmFlYjI3NWJmODJiMTdhNjlhOThjYjgyMjViZGM2NWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_07c74a3f083f4dbcb3db60b1c9e9a61c",
+      "statement": "AppFileHelpersTest covers readDirectoryTreeToString and the PDFBox helpers using temp directories, with one test disabled because the extension parameter is ignored in favor of a hardcoded .java filter.",
+      "evidence": [
+        {
+          "resource": "repo://src/test/java/com/ldiamond/dli/AppFileHelpersTest.java#L22-L30",
+          "version": "repo-lines-v1:sha256:e986f75c67d2b914c5f3d5d639f55e75728d5327369a68d81c24142eed6c6d5a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM2Mjg4MjM0OTBkNjVmZDhhOGFmZDcwM2Q4MzIwZDZlNzEzZmY2MWUxYjg2OTExMzJiMjExYjYxZTI1MmY3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODVkNDNkZjU1ZmQ2NGRmZWYzYjVlMDEwZjJhOTBlNmQyN2ZiOTFjZTE2ZGI4ODY3ODBlZGRhYTg3ZmEyNTI3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWVkMzEwYzE4Y2Y4MGMxYjI1ZDRiZjI5NzllOWJkYTBkZmE0OTQxNmMzMzExZGQwZTFlOTFmNGI1YjNkMGE4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjdhY2JiYmY0ZTI1MmFlNTE3ODQzZTBhM2QwZTVjNGNmYTFlZGU3MjU4MDc1OWZjNTc5YzJmZTNiODY0MjI5ZCJ9"
+        },
+        {
+          "resource": "repo://src/test/java/com/ldiamond/dli/AppFileHelpersTest.java#L87-L95",
+          "version": "repo-lines-v1:sha256:cee5dc406d75311870bfbc5d7ac16909fb6c5e343fff8f418d1773fddd7f3d67:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDAyOTY2ZTg2MmI0MWM4OGEwMWZhMmEyMjRhZDNjM2M2ZGE0ODZhMjAzYzhiNjgyYTM1ZGRjNTU5NjE5NzE1ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGZmZTA0YjIyMGEyYjIzYWY5ODc2OWIxYTAxODczOTU5MGQyN2ExMjg1MjAxNTI4N2JmMDlhZDIwZmMzZjAxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTM5N2UyM2FhMWZmNDk0MjQ5Y2I1ZmM1MzI4ZGI0ZjczZDZkYmIyMzYyNWNhMDcyYzU4NDNiNWQ4MmYyNGI3NyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-11-06T02:25:40.585Z"
+    "at": "2026-12-23T01:47:40.038Z"
   }
 }

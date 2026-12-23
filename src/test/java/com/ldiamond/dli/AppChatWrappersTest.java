@@ -12,8 +12,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
@@ -21,15 +19,16 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.mockito.ArgumentCaptor;
 
-import io.github.sashirestela.openai.OpenAI;
-import io.github.sashirestela.openai.SimpleOpenAI;
-import io.github.sashirestela.openai.common.content.ContentPart.ContentPartImageUrl;
-import io.github.sashirestela.openai.common.content.ContentPart.ContentPartText;
-import io.github.sashirestela.openai.domain.chat.Chat;
-import io.github.sashirestela.openai.domain.chat.ChatMessage;
-import io.github.sashirestela.openai.domain.chat.ChatMessage.SystemMessage;
-import io.github.sashirestela.openai.domain.chat.ChatMessage.UserMessage;
-import io.github.sashirestela.openai.domain.chat.ChatRequest;
+import dev.langchain4j.data.message.AiMessage;
+import dev.langchain4j.data.message.ChatMessage;
+import dev.langchain4j.data.message.Content;
+import dev.langchain4j.data.message.ImageContent;
+import dev.langchain4j.data.message.SystemMessage;
+import dev.langchain4j.data.message.TextContent;
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.request.ChatRequest;
+import dev.langchain4j.model.chat.response.ChatResponse;
 
 class AppChatWrappersTest {
 
@@ -38,32 +37,28 @@ class AppChatWrappersTest {
 
     private final App app = new App();
 
-    private SimpleOpenAI openAI;
-    private OpenAI.ChatCompletions chatCompletions;
+    private ChatModel openAI;
 
     @TempDir
     Path tempDir;
 
     @BeforeEach
     void setUp() {
-        openAI = mock(SimpleOpenAI.class);
-        chatCompletions = mock(OpenAI.ChatCompletions.class);
-        when(openAI.chatCompletions()).thenReturn(chatCompletions);
+        openAI = mock(ChatModel.class);
     }
 
     private void replyWith(final String content) {
-        Chat chat = mock(Chat.class);
-        when(chat.firstContent()).thenReturn(content);
-        when(chatCompletions.create(any(ChatRequest.class))).thenReturn(CompletableFuture.completedFuture(chat));
+        ChatResponse response = ChatResponse.builder().aiMessage(AiMessage.from(content)).build();
+        when(openAI.chat(any(ChatRequest.class))).thenReturn(response);
     }
 
     private void failWith(final RuntimeException e) {
-        when(chatCompletions.create(any(ChatRequest.class))).thenReturn(CompletableFuture.failedFuture(e));
+        when(openAI.chat(any(ChatRequest.class))).thenThrow(e);
     }
 
     private ChatRequest capturedRequest() {
         ArgumentCaptor<ChatRequest> captor = ArgumentCaptor.forClass(ChatRequest.class);
-        verify(chatCompletions).create(captor.capture());
+        verify(openAI).chat(captor.capture());
         return captor.getValue();
     }
 
@@ -71,33 +66,42 @@ class AppChatWrappersTest {
         return Files.write(tempDir.resolve("pixel.png"), new byte[] { 1, 2, 3, 4 });
     }
 
-    private static List<?> userContentParts(final ChatMessage message) {
+    private static List<Content> userContentParts(final ChatMessage message) {
         assertThat(message).isInstanceOf(UserMessage.class);
-        Object content = ((UserMessage) message).getContent();
-        assertThat(content).isInstanceOf(List.class);
-        return (List<?>) content;
+        return ((UserMessage) message).contents();
     }
 
-    private static Object textOf(final Object part) {
-        assertThat(part).isInstanceOf(ContentPartText.class);
-        return ((ContentPartText) part).getText();
+    private static String systemText(final ChatMessage message) {
+        assertThat(message).isInstanceOf(SystemMessage.class);
+        return ((SystemMessage) message).text();
     }
 
-    private static String imageUrlOf(final Object part) {
-        assertThat(part).isInstanceOf(ContentPartImageUrl.class);
-        return ((ContentPartImageUrl) part).getImageUrl().getUrl();
+    private static String userText(final ChatMessage message) {
+        assertThat(message).isInstanceOf(UserMessage.class);
+        return ((UserMessage) message).singleText();
+    }
+
+    private static String textOf(final Content part) {
+        assertThat(part).isInstanceOf(TextContent.class);
+        return ((TextContent) part).text();
+    }
+
+    private static String imageDataUrlOf(final Content part) {
+        assertThat(part).isInstanceOf(ImageContent.class);
+        ImageContent image = (ImageContent) part;
+        return "data:" + image.image().mimeType() + ";base64," + image.image().base64Data();
     }
 
     private static void assertDeterministic(final ChatRequest request) {
-        assertThat(request.getModel()).isEqualTo(MODEL);
-        assertThat(request.getTemperature()).isEqualTo(0.0);
+        assertThat(request.modelName()).isEqualTo(MODEL);
+        assertThat(request.temperature()).isEqualTo(0.0);
     }
 
     @Nested
     class UserMessageOnly {
 
         @Test
-        void returnsFirstContent() {
+        void returnsReplyText() {
             replyWith(REPLY);
 
             assertThat(app.userMessageOnly(openAI, MODEL, "hello")).isEqualTo(REPLY);
@@ -111,9 +115,8 @@ class AppChatWrappersTest {
 
             ChatRequest request = capturedRequest();
             assertDeterministic(request);
-            assertThat(request.getMessages()).hasSize(1);
-            assertThat(request.getMessages().get(0)).isInstanceOf(UserMessage.class);
-            assertThat(((UserMessage) request.getMessages().get(0)).getContent()).isEqualTo("hello");
+            assertThat(request.messages()).hasSize(1);
+            assertThat(userText(request.messages().get(0))).isEqualTo("hello");
         }
 
         @Test
@@ -121,8 +124,7 @@ class AppChatWrappersTest {
             failWith(new IllegalStateException("boom"));
 
             assertThatThrownBy(() -> app.userMessageOnly(openAI, MODEL, "hello"))
-                .isInstanceOf(CompletionException.class)
-                .hasCauseInstanceOf(IllegalStateException.class);
+                .isInstanceOf(IllegalStateException.class);
         }
     }
 
@@ -130,7 +132,7 @@ class AppChatWrappersTest {
     class SystemUserMessage {
 
         @Test
-        void returnsFirstContent() {
+        void returnsReplyText() {
             replyWith(REPLY);
 
             assertThat(app.systemUserMessage(openAI, MODEL, "sys", "user")).isEqualTo(REPLY);
@@ -144,11 +146,9 @@ class AppChatWrappersTest {
 
             ChatRequest request = capturedRequest();
             assertDeterministic(request);
-            assertThat(request.getMessages()).hasSize(2);
-            assertThat(request.getMessages().get(0)).isInstanceOf(SystemMessage.class);
-            assertThat(((SystemMessage) request.getMessages().get(0)).getContent()).isEqualTo("sys");
-            assertThat(request.getMessages().get(1)).isInstanceOf(UserMessage.class);
-            assertThat(((UserMessage) request.getMessages().get(1)).getContent()).isEqualTo("user");
+            assertThat(request.messages()).hasSize(2);
+            assertThat(systemText(request.messages().get(0))).isEqualTo("sys");
+            assertThat(userText(request.messages().get(1))).isEqualTo("user");
         }
 
         @Test
@@ -156,8 +156,7 @@ class AppChatWrappersTest {
             failWith(new IllegalStateException("boom"));
 
             assertThatThrownBy(() -> app.systemUserMessage(openAI, MODEL, "sys", "user"))
-                .isInstanceOf(CompletionException.class)
-                .hasCauseInstanceOf(IllegalStateException.class);
+                .isInstanceOf(IllegalStateException.class);
         }
     }
 
@@ -165,7 +164,7 @@ class AppChatWrappersTest {
     class UserTextAttachment {
 
         @Test
-        void returnsFirstContent() {
+        void returnsReplyText() {
             replyWith(REPLY);
 
             assertThat(app.userTextAttachment(openAI, MODEL, "sys", "user", "attachment")).isEqualTo(REPLY);
@@ -179,9 +178,9 @@ class AppChatWrappersTest {
 
             ChatRequest request = capturedRequest();
             assertDeterministic(request);
-            assertThat(request.getMessages()).hasSize(2);
-            assertThat(((SystemMessage) request.getMessages().get(0)).getContent()).isEqualTo("sys");
-            List<?> parts = userContentParts(request.getMessages().get(1));
+            assertThat(request.messages()).hasSize(2);
+            assertThat(systemText(request.messages().get(0))).isEqualTo("sys");
+            List<Content> parts = userContentParts(request.messages().get(1));
             assertThat(parts).hasSize(2);
             assertThat(textOf(parts.get(0))).isEqualTo("user");
             assertThat(textOf(parts.get(1))).isEqualTo("attachment");
@@ -199,7 +198,7 @@ class AppChatWrappersTest {
     class UserImage {
 
         @Test
-        void returnsFirstContent() throws IOException {
+        void returnsReplyText() throws IOException {
             replyWith(REPLY);
 
             assertThat(app.userImage(openAI, MODEL, "describe", imageFile().toString())).isEqualTo(REPLY);
@@ -213,17 +212,17 @@ class AppChatWrappersTest {
 
             ChatRequest request = capturedRequest();
             assertDeterministic(request);
-            assertThat(request.getMessages()).hasSize(1);
-            List<?> parts = userContentParts(request.getMessages().get(0));
+            assertThat(request.messages()).hasSize(1);
+            List<Content> parts = userContentParts(request.messages().get(0));
             assertThat(parts).hasSize(2);
             assertThat(textOf(parts.get(0))).isEqualTo("describe");
-            assertThat(imageUrlOf(parts.get(1))).isEqualTo("data:image/png;base64,AQIDBA==");
+            assertThat(imageDataUrlOf(parts.get(1))).isEqualTo("data:image/png;base64,AQIDBA==");
         }
 
         @Test
         void returnsEmptyStringWhenImageMissing() {
             assertThat(app.userImage(openAI, MODEL, "describe", tempDir.resolve("missing.png").toString())).isEmpty();
-            verify(chatCompletions, never()).create(any(ChatRequest.class));
+            verify(openAI, never()).chat(any(ChatRequest.class));
         }
 
         @Test
@@ -238,7 +237,7 @@ class AppChatWrappersTest {
     class UserSystemImage {
 
         @Test
-        void returnsFirstContent() throws IOException {
+        void returnsReplyText() throws IOException {
             replyWith(REPLY);
 
             assertThat(app.userSystemImage(openAI, MODEL, "describe", "sys", imageFile().toString())).isEqualTo(REPLY);
@@ -252,20 +251,20 @@ class AppChatWrappersTest {
 
             ChatRequest request = capturedRequest();
             assertDeterministic(request);
-            assertThat(request.getMessages()).hasSize(2);
-            assertThat(request.getMessages().get(0)).isInstanceOf(SystemMessage.class);
-            assertThat(((SystemMessage) request.getMessages().get(0)).getContent()).isEqualTo("sys");
-            List<?> parts = userContentParts(request.getMessages().get(1));
+            assertThat(request.messages()).hasSize(2);
+            assertThat(request.messages().get(0)).isInstanceOf(SystemMessage.class);
+            assertThat(systemText(request.messages().get(0))).isEqualTo("sys");
+            List<Content> parts = userContentParts(request.messages().get(1));
             assertThat(parts).hasSize(2);
             assertThat(textOf(parts.get(0))).isEqualTo("describe");
-            assertThat(imageUrlOf(parts.get(1))).startsWith("data:image/png;base64,");
+            assertThat(imageDataUrlOf(parts.get(1))).startsWith("data:image/png;base64,");
         }
 
         @Test
         void returnsEmptyStringWhenImageMissing() {
             assertThat(app.userSystemImage(openAI, MODEL, "describe", "sys", tempDir.resolve("missing.png").toString()))
                 .isEmpty();
-            verify(chatCompletions, never()).create(any(ChatRequest.class));
+            verify(openAI, never()).chat(any(ChatRequest.class));
         }
 
         @Test
@@ -273,6 +272,24 @@ class AppChatWrappersTest {
             failWith(new IllegalStateException("boom"));
 
             assertThat(app.userSystemImage(openAI, MODEL, "describe", "sys", imageFile().toString())).isEmpty();
+        }
+    }
+
+    @Nested
+    class ImageMimeType {
+
+        @Test
+        void mapsKnownExtensionsCaseInsensitively() {
+            assertThat(App.imageMimeType(Path.of("a.JPG"))).isEqualTo("image/jpeg");
+            assertThat(App.imageMimeType(Path.of("a.jpeg"))).isEqualTo("image/jpeg");
+            assertThat(App.imageMimeType(Path.of("a.gif"))).isEqualTo("image/gif");
+            assertThat(App.imageMimeType(Path.of("a.webp"))).isEqualTo("image/webp");
+            assertThat(App.imageMimeType(Path.of("a.png"))).isEqualTo("image/png");
+        }
+
+        @Test
+        void defaultsToPng() {
+            assertThat(App.imageMimeType(Path.of("noextension"))).isEqualTo("image/png");
         }
     }
 }

@@ -21,9 +21,9 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import static org.assertj.core.api.Assertions.assertThat;
 
 // Needs a real Ollama server at localhost:11434; run via `./gradlew integrationTest`, excluded from `test`.
-// Calls Ollama's /v1/chat/completions directly rather than through simple-openai: that client never
-// deserializes Ollama's "reasoning" field (it expects "reasoningContent"), so a reasoning model's analysis
-// is lost when maxTokens is hit before the final "content" is written.
+// Calls Ollama's /v1/chat/completions directly rather than through the app's langchain4j client, so the
+// raw response, including Ollama's non-standard "reasoning" field, is visible: otherwise a reasoning model's
+// analysis is lost when maxTokens is hit before the final "content" is written.
 @Tag("integration")
 @Timeout(value = 120, unit = TimeUnit.SECONDS)
 class CodeReviewExamplesIT {

@@ -6,13 +6,13 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Queue;
-import java.util.concurrent.CompletableFuture;
 
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.io.RandomAccessReadBufferedFile;
@@ -24,17 +24,15 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
-import io.github.sashirestela.openai.SimpleOpenAI;
-import io.github.sashirestela.openai.common.content.ContentPart.ContentPartImageUrl;
-import io.github.sashirestela.openai.common.content.ContentPart.ContentPartImageUrl.ImageUrl;
-import io.github.sashirestela.openai.common.content.ContentPart.ContentPartText;
-import io.github.sashirestela.openai.domain.chat.Chat;
-import io.github.sashirestela.openai.domain.chat.ChatMessage.SystemMessage;
-import io.github.sashirestela.openai.domain.chat.ChatMessage.UserMessage;
+import dev.langchain4j.data.message.ChatMessage;
+import dev.langchain4j.data.message.ImageContent;
+import dev.langchain4j.data.message.SystemMessage;
+import dev.langchain4j.data.message.TextContent;
+import dev.langchain4j.data.message.UserMessage;
+import dev.langchain4j.model.chat.ChatModel;
+import dev.langchain4j.model.chat.request.ChatRequest;
+import dev.langchain4j.model.openai.OpenAiChatModel;
 import lombok.extern.java.Log;
-import io.github.sashirestela.openai.domain.chat.ChatRequest;
-import io.github.sashirestela.openai.support.Base64Util;
-import io.github.sashirestela.openai.support.Base64Util.MediaType;
 
 @Log
 @Component
@@ -54,11 +52,11 @@ public class App implements ApplicationRunner {
     public void run(ApplicationArguments args) throws Exception {
         log.info("ApplicationRunner: " + args.getOptionNames());
 
-        final SimpleOpenAI openAI = SimpleOpenAI.builder()
+        // Ollama's OpenAI-compatible endpoint; the model name is chosen per request.
+        final ChatModel openAI = OpenAiChatModel.builder()
             .apiKey("ollama")
-            .organizationId("ollama")
-            .projectId("ollama")
-            .baseUrl("http://localhost:11434")
+            .baseUrl("http://localhost:11434/v1")
+            .modelName(gemma2)
             .build();
 
 
@@ -158,55 +156,18 @@ public class App implements ApplicationRunner {
         
     }
 
-    public String userMessageOnly(final SimpleOpenAI openAI, final String model, final String userMessage) {
-//        final long startTime = System.currentTimeMillis();
-        final ChatRequest chatRequest = ChatRequest.builder()
-            .model(model)
-            .message(UserMessage.of(userMessage))
-            .temperature(0.0)
-            .maxCompletionTokens(-1)
-            .build();
-        final CompletableFuture<Chat> futureChat = openAI.chatCompletions().create(chatRequest);
-        final Chat chatResponse = futureChat.join();
-//        final long stopTime = System.currentTimeMillis();
-//        log.info(model + " userMessageOnly took " +  (stopTime - startTime) + " ms");
-        return chatResponse.firstContent();
+    public String userMessageOnly(final ChatModel openAI, final String model, final String userMessage) {
+        return chat(openAI, model, UserMessage.from(userMessage));
     }
 
-    public String systemUserMessage (final SimpleOpenAI openAI, final String model, final String systemMessage, final String userMessage) {
-//        final long startTime = System.currentTimeMillis();
-        final ChatRequest chatRequest = ChatRequest.builder()
-            .model(model)
-            .message(SystemMessage.of(systemMessage))
-            .message(UserMessage.of(userMessage))
-            .temperature(0.0)
-            .maxCompletionTokens(-1)
-            .build();
-        final CompletableFuture<Chat> futureChat = openAI.chatCompletions().create(chatRequest);
-        final Chat chatResponse = futureChat.join();
-//        final long stopTime = System.currentTimeMillis();
-//        log.info(model + " userMessageOnly took " +  (stopTime - startTime) + " ms");
-        return chatResponse.firstContent();
+    public String systemUserMessage (final ChatModel openAI, final String model, final String systemMessage, final String userMessage) {
+        return chat(openAI, model, SystemMessage.from(systemMessage), UserMessage.from(userMessage));
     }
 
-    public String userImage (final SimpleOpenAI openAI, final String model, final String userMessage, final String imageFileName) {
+    public String userImage (final ChatModel openAI, final String model, final String userMessage, final String imageFileName) {
         try {
-//            final long startTime = System.currentTimeMillis();
-            final ChatRequest chatRequest = ChatRequest.builder()
-                .model(model)
-                .messages(List.of(
-                    UserMessage.of(List.of(
-                        ContentPartText.of(
-                                userMessage),
-                        ContentPartImageUrl.of(ImageUrl.of(Base64Util.encode(imageFileName, MediaType.IMAGE)))))))
-                .temperature(0.0)
-                .maxCompletionTokens(-1)
-                .build();
-            final CompletableFuture<Chat> futureChat = openAI.chatCompletions().create(chatRequest);
-            final Chat chatResponse = futureChat.join();
-//            final long stopTime = System.currentTimeMillis();
-//            log.info(model + " userImage took " +  (stopTime - startTime) + " ms");
-            return chatResponse.firstContent();
+            return chat(openAI, model,
+                UserMessage.from(TextContent.from(userMessage), imageContent(imageFileName)));
         } catch (Exception e) {
             e.printStackTrace();
             log.severe("Could not userImage for model " + model);
@@ -214,24 +175,11 @@ public class App implements ApplicationRunner {
         }
     }
 
-    public String userTextAttachment (final SimpleOpenAI openAI, final String model, final String systemMessage, final String userMessage, final String textAttachment) {
+    public String userTextAttachment (final ChatModel openAI, final String model, final String systemMessage, final String userMessage, final String textAttachment) {
         try {
-//            final long startTime = System.currentTimeMillis();
-            final ChatRequest chatRequest = ChatRequest.builder()
-                .model(model)
-                .messages(List.of(
-                    SystemMessage.of(systemMessage),
-                    UserMessage.of(List.of(
-                        ContentPartText.of(userMessage),
-                        ContentPartText.of(textAttachment)))))
-                .temperature(0.0)
-                .maxCompletionTokens(-1)
-                .build();
-            final CompletableFuture<Chat> futureChat = openAI.chatCompletions().create(chatRequest);
-            final Chat chatResponse = futureChat.join();
-//            final long stopTime = System.currentTimeMillis();
-//            log.info(model + " userTextAttachment took " +  (stopTime - startTime) + " ms");
-            return chatResponse.firstContent();
+            return chat(openAI, model,
+                SystemMessage.from(systemMessage),
+                UserMessage.from(TextContent.from(userMessage), TextContent.from(textAttachment)));
         } catch (Exception e) {
             e.printStackTrace();
             log.severe("Could not userTextAttachment for model " + model);
@@ -239,30 +187,42 @@ public class App implements ApplicationRunner {
         }
     }
 
-    public String userSystemImage (final SimpleOpenAI openAI, final String model, final String userMessage, final String systemMessage, final String imageFileName) {
+    public String userSystemImage (final ChatModel openAI, final String model, final String userMessage, final String systemMessage, final String imageFileName) {
         try {
-//            final long startTime = System.currentTimeMillis();
-            final ChatRequest chatRequest = ChatRequest.builder()
-                .model(model)
-                .message(SystemMessage.of(systemMessage))  
-                .messages(List.of(
-                    UserMessage.of(List.of(
-                        ContentPartText.of(
-                                userMessage),
-                        ContentPartImageUrl.of(ImageUrl.of(Base64Util.encode(imageFileName, MediaType.IMAGE)))))))
-                .temperature(0.0)
-                .maxCompletionTokens(-1)
-                .build();
-            final CompletableFuture<Chat> futureChat = openAI.chatCompletions().create(chatRequest);
-            final Chat chatResponse = futureChat.join();
-//            final long stopTime = System.currentTimeMillis();
-//            log.info(model + " userSystemImage took " +  (stopTime - startTime) + " ms");
-            return chatResponse.firstContent();
+            return chat(openAI, model,
+                SystemMessage.from(systemMessage),
+                UserMessage.from(TextContent.from(userMessage), imageContent(imageFileName)));
         } catch (Exception e) {
             e.printStackTrace();
             log.severe("Could not userSystemImage for model " + model);
             return "";
         }
+    }
+
+    private String chat(final ChatModel openAI, final String model, final ChatMessage... messages) {
+        final ChatRequest chatRequest = ChatRequest.builder()
+            .modelName(model)
+            .messages(messages)
+            .temperature(0.0)
+            .build();
+        return openAI.chat(chatRequest).aiMessage().text();
+    }
+
+    static ImageContent imageContent(final String imageFileName) throws IOException {
+        final Path path = Paths.get(imageFileName);
+        final String base64 = Base64.getEncoder().encodeToString(Files.readAllBytes(path));
+        return ImageContent.from(base64, imageMimeType(path));
+    }
+
+    static String imageMimeType(final Path path) {
+        final String name = path.getFileName().toString().toLowerCase();
+        final String extension = name.substring(name.lastIndexOf('.') + 1);
+        return switch (extension) {
+            case "jpg", "jpeg" -> "image/jpeg";
+            case "gif" -> "image/gif";
+            case "webp" -> "image/webp";
+            default -> "image/png";
+        };
     }
 
     public String getTextFromPDF (final String filename) {

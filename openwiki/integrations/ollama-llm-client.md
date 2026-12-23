@@ -1,27 +1,28 @@
 ---
 type: integration
 title: Ollama LLM Client and Helpers
-description: How App connects to a local Ollama server through the simple-openai library, which models it names, how each chat helper builds requests and handles errors, and the PDF and directory utilities that run() does not use yet.
-tags: [ollama, llm, simple-openai, integration, pdfbox]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-11-06T02:25:40.585Z
+description: How App connects to a local Ollama server through LangChain4j's OpenAI client, which models it names, how each chat helper builds requests and handles errors, and the PDF and directory utilities that run() does not use yet.
+tags: [ollama, llm, langchain4j, integration, pdfbox]
 sources:
   - id: openwiki-source-c07c5ad17c5608c859af1d67
     resource: repo://src/main/java/com/ldiamond/dli/App.java
-generated: { by: "claude-code", at: "2026-11-06T02:25:40.585Z" }
+generated: { by: "claude-code", at: "2026-12-23T01:47:40.038Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-23T01:47:40.038Z
 ---
 
 # Ollama LLM Client and Helpers
 
-All LLM access is in `App` (`src/main/java/com/ldiamond/dli/App.java`). The app uses the `io.github.sashirestela:simple-openai` library against Ollama's OpenAI-compatible API. It has no other LLM provider and no abstraction layer.
+All LLM access is in `App` (`src/main/java/com/ldiamond/dli/App.java`). The app uses LangChain4j's `OpenAiChatModel` (`dev.langchain4j:langchain4j-open-ai`) against Ollama's OpenAI-compatible API. It has no other LLM provider. The helpers depend only on LangChain4j's `ChatModel` interface, so tests can pass in a mock.
 
 ## Client configuration
 
-`App.run` builds a new `SimpleOpenAI` client on every run:
+`App.run` builds a new `OpenAiChatModel` on every run:
 
-- `baseUrl("http://localhost:11434")`, the default local Ollama port. It is hardcoded.
-- `apiKey`, `organizationId` and `projectId` are all set to the placeholder `"ollama"`. Ollama ignores them, but the OpenAI client builder requires values.
+- `baseUrl("http://localhost:11434/v1")`, the OpenAI-compatible path on the default local Ollama port. It is hardcoded.
+- `apiKey("ollama")` is a placeholder. Ollama ignores it, but the OpenAI client requires a value.
+- `modelName(gemma2)` is only the default. Each request sets its own model name, which overrides it, so one client serves every model.
 
 The client is passed explicitly to each helper method. It is not a Spring bean.
 
@@ -42,17 +43,19 @@ All five active models must be pulled into Ollama before you run the app (see [B
 
 ## Chat helper methods
 
-Each helper builds a `ChatRequest` with `temperature(0.0)`, for output that is as deterministic as possible, and `maxCompletionTokens(-1)`, which means no explicit limit. Each one submits the request through `openAI.chatCompletions().create(...)`, blocks on `join()`, and returns `chatResponse.firstContent()`.
+Every helper delegates to one private method, `chat(openAI, model, messages...)`. It builds a LangChain4j `ChatRequest` with `modelName(model)`, the messages, and `temperature(0.0)` for output that is as deterministic as possible. It sets no token limit. It then calls the synchronous `openAI.chat(chatRequest)` and returns `aiMessage().text()`.
+
+To build image parts, `imageContent(imageFileName)` reads the file and Base64-encodes it into an `ImageContent`. `imageMimeType` works out the MIME type from the file extension: `jpg`/`jpeg`, `gif` and `webp` are recognised, and anything else is sent as `image/png`. If the image file is missing, the read fails before any request is sent.
 
 | Method | Messages sent | Error handling |
 |---|---|---|
 | `userMessageOnly(openAI, model, user)` | One user message | None. Exceptions propagate out of `run`. |
 | `systemUserMessage(openAI, model, system, user)` | System and user message | None. Exceptions propagate. |
-| `userImage(openAI, model, user, imageFile)` | User message with text and a Base64-encoded image | Catches `Exception`, logs at SEVERE, returns `""` |
+| `userImage(openAI, model, user, imageFile)` | User message with a `TextContent` and a Base64 `ImageContent` | Catches `Exception`, logs at SEVERE, returns `""` |
 | `userTextAttachment(openAI, model, system, user, attachment)` | System message, plus a user message with two text parts | Catches, logs, returns `""` |
 | `userSystemImage(openAI, model, user, system, imageFile)` | System message, plus a user message with text and an image | Catches, logs, returns `""` |
 
-The review pipeline uses only `userMessageOnly` and `systemUserMessage`. If Ollama is unreachable or a model is missing, the failure surfaces as an exception from `join()` and stops the run. The image and attachment helpers are prepared for multimodal or document input, but nothing calls them. Note that `userSystemImage` takes the user message *before* the system message.
+The review pipeline uses only `userMessageOnly` and `systemUserMessage`. If Ollama is unreachable or a model is missing, the exception thrown by `ChatModel.chat` (not wrapped) stops the run. The image and attachment helpers are prepared for multimodal or document input, but nothing calls them. Note that `userSystemImage` takes the user message *before* the system message.
 
 ## Input utilities (not wired in)
 

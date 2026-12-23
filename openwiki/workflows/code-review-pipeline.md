@@ -3,9 +3,6 @@ type: workflow
 title: Code Review Pipeline
 description: Step-by-step control flow of App.run, covering the classifier majority-vote warm-up, the multi-model rewrite of the target file, response filtering, LLM-as-judge selection with substring fallback, and the log lines it emits.
 tags: [workflow, code-review, llm-as-judge, majority-vote, pipeline]
-verified:
-  - by: openwiki/0.8.0
-    at: 2026-11-06T02:25:40.585Z
 sources:
   - id: openwiki-source-c07c5ad17c5608c859af1d67
     resource: repo://src/main/java/com/ldiamond/dli/App.java
@@ -13,7 +10,10 @@ sources:
     resource: repo://src/test/resources/examples/BookStoreProduct.output
   - id: openwiki-source-9b57b9edc47286c69544e594
     resource: repo://src/test/resources/examples/Circumference.output
-generated: { by: "claude-code", at: "2026-11-06T02:25:40.585Z" }
+generated: { by: "claude-code", at: "2026-12-23T01:47:40.038Z" }
+verified:
+  - by: openwiki/0.8.0
+    at: 2026-12-23T01:47:40.038Z
 ---
 
 # Code Review Pipeline
@@ -21,9 +21,9 @@ generated: { by: "claude-code", at: "2026-11-06T02:25:40.585Z" }
 The whole review runs inside `App.run(ApplicationArguments)` (`src/main/java/com/ldiamond/dli/App.java`). Every LLM call is a blocking, sequential request to Ollama. The helpers are described in [Ollama LLM Client and Helpers](../integrations/ollama-llm-client.md).
 
 ```
-args ─► build SimpleOpenAI ─► [1] classifier vote (3 text models)
-                           └► [2] read file ─► [3] reviewer rewrites (3 coding models)
-                                              ─► [4] filter ─► [5] judge (gemma2) ─► [6] log best
+args ─► build ChatModel ─► [1] classifier vote (3 text models)
+                        └► [2] read file ─► [3] reviewer rewrites (3 coding models)
+                                           ─► [4] filter ─► [5] judge (gemma2) ─► [6] log best
 ```
 
 ## 1. Classifier majority vote (warm-up / demo)

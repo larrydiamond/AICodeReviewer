@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f5d59a76bd4f657f8ed9d1a299c0c6288450f6dbcb12540313c16868cb9c475b",
+  "pageVersion": "sha256:726a45f57622ba76851eada72da24ab71e96351e5e854c1032654b5378c15348",
   "claims": [
     {
       "id": "claim_463af49c5a2b42b59da36bab80818179",
       "statement": "App is the sole application bean; it implements ApplicationRunner so Spring Boot invokes App.run after context startup, and it is excluded when the test profile is active via @Profile(\"!test\").",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L39-L54",
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L37-L52",
           "version": "repo-lines-v1:sha256:7cbf3565ba294de6b2e1c785f1857e25dbc4d8a6e7af3f5713b868606a8b6ae5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2N2M3NWE2MDUwM2U4ZjVkMWRmYjQyYTkzZjgyMmEyMTJlOTM0ZjY4Y2QyZDM2MDlmZGIwMTE5MjYzYjgwMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNGJjNzhkMGNhMzMzMDRiMGU3NDE1YjRlYjJmYjRlZTA3OWMxZTExNzM5ODA2ODIwMzZkNzI3YzQ0MGY4MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1OTlhYzg5MjMxYzIzMTQyZDQzM2ZkNTk3MWY2ZmFjY2MyMTQ2ZDk0ZjA1NzQyMGQ4ZDNjMmEzNTYxMDBjYjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNDJiN2Q5MjFhNTdkM2E5OWNkYzA5OTU0MWU2ZGFkMzRkMzQ4MjZkMjE3NmQ5MWMxZjU0ODRiZjM1MWJlZTYifQ"
         }
       ]
@@ -17,8 +17,8 @@
       "statement": "DliApplication is the Spring Boot entry point and only spring-boot-starter (no web starter) is included, so the app runs as a one-shot command-line process.",
       "evidence": [
         {
-          "resource": "repo://build.gradle#L27-L37",
-          "version": "repo-lines-v1:sha256:8848907e092334dee708709972f9a6b0097e4f0c6689ec53c8171afd6158ae77:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYTMxNDVhZWUwZGEwNTkyNGQzYWQwYjFlZWI0YWRlNzc2MWI2NjdkOGE5NjE0NmRlZWYzOWFiZDFjZTQ4Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZGVlOGRjNjY4MzAzMzU5Y2JhZjZiMjBkYWVhM2Y0MGQ5ZjFmMzU5NGY1Yzg0MWY4MWM4M2M0NDRlMDg4YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiZjA0NzI2MTVkMDE4YzRiNjQ5NTkwMDc0ZTBmYWM0ZTYyNmMyZTdjOTM0NGE5YWZiYjNkMjdhMzZlN2E3YWEifQ"
+          "resource": "repo://build.gradle#L28-L38",
+          "version": "repo-lines-v1:sha256:e1a7b91367f0dd3be5207406f215328cd68e41ac0430ac14639bc808b854ad90:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiYTMxNDVhZWUwZGEwNTkyNGQzYWQwYjFlZWI0YWRlNzc2MWI2NjdkOGE5NjE0NmRlZWYzOWFiZDFjZTQ4Y2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZGVlOGRjNjY4MzAzMzU5Y2JhZjZiMjBkYWVhM2Y0MGQ5ZjFmMzU5NGY1Yzg0MWY4MWM4M2M0NDRlMDg4YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiZjA0NzI2MTVkMDE4YzRiNjQ5NTkwMDc0ZTBmYWM0ZTYyNmMyZTdjOTM0NGE5YWZiYjNkMjdhMzZlN2E3YWEifQ"
         },
         {
           "resource": "repo://src/main/java/com/ldiamond/dli/DliApplication.java#L6-L13",
@@ -31,42 +31,70 @@
       "statement": "The CALM model declares exactly two nodes, the AI Code Reviewer system and the local Ollama service, connected by a single HTTP relationship.",
       "evidence": [
         {
-          "resource": "repo://calm.json#L1-L30",
-          "version": "repo-lines-v1:sha256:a9889c5ef1f431f8219651b26a0a73c34e6a4bb27c3a74a22a76ac7b81528e16:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://calm.json#L1-L33",
+          "version": "repo-lines-v1:sha256:322fa60dafe0e93bfbabc1928f40212ebeac99074e2ca1fe8aedb59520a94f9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
     },
     {
       "id": "claim_c27c199a9a0743caa2311c1493298785",
-      "statement": "All model calls are made sequentially and block on CompletableFuture.join(); parallelizing them is noted as future work.",
+      "statement": "All model calls are made sequentially through the synchronous ChatModel.chat(ChatRequest) call; parallelizing them is noted as future work.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L161-L174",
-          "version": "repo-lines-v1:sha256:fda00fe05a53db61dffde7495d3b3dff5d6cfc5576a276ee2e1c4700843ea678:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMDU0NjhlNGFiYmNiYWU4MTRjZmQxNDA4NmZlMzljZTkzNGNjZjU0YmY0MzhmY2RmNGRmZmE3MTViYTMzMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4M2NjNjU3M2U5MzA4ZDA1YjQ2OWY1MTA2MDljYzY5ZGRhMjAwMTUyZTBlY2RkYTkyNjQ4MmE4YTk4NzNkNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxMjdjZWUyYWQ5ZWQ5YzQ1NjE3YTIzYWVmNGM5YWZkYmNlNGNmYjFhNTVhNmJmYzU2ZmQ1MTEyODZhNmQ5Y2QifQ"
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L202-L209",
+          "version": "repo-lines-v1:sha256:22cc98e8804299c669fd46a9067b21c2fbf0c1565dad3a5a5ee8c02a171a1d94:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODIwZDdhZTBiZTY2ODI1NmM2N2QzZWU1YTNlNGRhMDdhNTNhY2M0OTdiYjVmMzQzM2I0ZDQ0ZTNlNjhhZDQ4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTk5YmRlZmVlYWNhNjM0MGUwMjkwZGM4NmU4ODljODlkNWUxODlhYTViYTQ0YjU4NWIzYjcwNzM0ZjRhNjJkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhlM2EyYTcwYzg0NDJjNmUxMzY0MGRiNGVkOTJmN2VhMDhlZmRhYjNiMzA0YmQwNTQ5YmM3M2Q4NWNjODZlOCJ9"
         },
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L91-L93",
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L89-L91",
           "version": "repo-lines-v1:sha256:cae1b6dcf7b362297c30fc8df44bc45e00513d2984dec63622c0d26e955cc910:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRmNzY0Y2Y0MmNiOGRkYTFkNTNjMGIzNzFjOGVlOTcwNWQyYjhkMDE3NWE1MDE3ODc5YjgzOGMyMGI3MTY2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODE0YThlMWMyMTc5NjdmODRmMzQ3ZTI3Y2VjMGQ5MTY5NzA2OWIxNTIwZGE4NTc5YmJiY2UxMGVmNmM1ZjNlNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWJlZjg2YWYxY2FlZmI2ZDIxMDBkMDY4MjhkOTg5OTc5ZGZiMGJjNTNlNTYxNWI1YTU1N2JmYTUyZDc4NWMzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWU5M2MzZTBiZjU0Mjk3OTllZWJkOTE4MjBjYTVlOThkNjlkNmEyZWI2ZDQ3OGM4OWZjYjRjYzFjYTU3OGE4OCJ9"
         }
       ]
     },
     {
       "id": "claim_55a3af0405484e109b167a7ecf62a314",
-      "statement": "The Ollama endpoint http://localhost:11434 is hardcoded in App rather than read from configuration.",
+      "statement": "The Ollama endpoint http://localhost:11434/v1 is hardcoded in App rather than read from configuration.",
       "evidence": [
         {
-          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L57-L62",
-          "version": "repo-lines-v1:sha256:98e35c682daec02f7814488afb161af823ffce86311b8510b250cd77047cd410:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhlY2EzYzZiYTg3N2I4ZGM3N2ZjNjdlZWFmMWY4ZGQ2ODc5YzQ5ZDgwM2I3YmQyMDRiODU3MDA3MjRkM2MxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ0YWNhNWEzNTg4ODQ1YzU1YzY0YjZmZTU1MWQ1NjkyMjk3ZjZiMGFmY2QxOTU3MTAzMTFjYzliMDRkYTcwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFmYjA4NjA5NTJjMTBmZTVjNDkzYTRlOGY5NTc0ODk1NmVjMDkzNDdhOTE4OGI5MTA0NmI4ODM1YjFkMDJlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZlNjc4ZGYzYWMzN2NmMTViODNmZDBkODg2MTVjMjYxNDMwZDJjMmNhZjAzMmIyYTY5ZGRmNWIxNDM0ODBmOSJ9"
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L55-L60",
+          "version": "repo-lines-v1:sha256:e4b16de5ae22a62fd478c9f97b585fb062309314fba0f11cb132772df78d60cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE0YThmZWI0NDMzNmU0YjczMDU5YzQ1YWY3ZGQ0YzM4ZGFiOGRkN2MzZDYxMzc2ZTBlZGIzZjAwNzllMzMxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ0YWNhNWEzNTg4ODQ1YzU1YzY0YjZmZTU1MWQ1NjkyMjk3ZjZiMGFmY2QxOTU3MTAzMTFjYzliMDRkYTcwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFmYjA4NjA5NTJjMTBmZTVjNDkzYTRlOGY5NTc0ODk1NmVjMDkzNDdhOTE4OGI5MTA0NmI4ODM1YjFkMDJlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZlNjc4ZGYzYWMzN2NmMTViODNmZDBkODg2MTVjMjYxNDMwZDJjMmNhZjAzMmIyYTY5ZGRmNWIxNDM0ODBmOSJ9"
         },
         {
           "resource": "repo://src/main/resources/application.properties",
           "version": "repo-file-v1:sha256:7d06fdd9d966bdf304a9b365ece0b083102c653db460089412ba40bb1fd3e1ff"
         }
       ]
+    },
+    {
+      "id": "claim_c9ab2337314440b8a073ab104d89eb0e",
+      "statement": "App reaches Ollama through LangChain4j's OpenAiChatModel against the OpenAI-compatible /v1 API, the only LLM client dependency in the build.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L28-L31",
+          "version": "repo-lines-v1:sha256:5491228cd4163566fcc34548b850cb05e319701d584b1062102a53708c207439:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JhMzE0NWFlZTBkYTA1OTI0ZDNhZDBiMWVlYjRhZGU3NzYxYjY2N2Q4YTk2MTQ2ZGVlZjM5YWJkMWNlNDhjYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZjZWY5YzI2OGJiNTBiZGE5ZjQ3MWY0NzBmZDMxNGQxM2EzMDRkOWRlNmNjYzYyM2Y1Mjk4NDM5N2YwYWI0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGNkZWU4ZGM2NjgzMDMzNTljYmFmNmIyMGRhZWEzZjQwZDlmMWYzNTk0ZjVjODQxZjgxYzgzYzQ0NGUwODhiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDFhOTk0Y2FiOGExMDM3MGMzYjViYTc3MzJiMWMwYTA5OWI1ZWE0YTMyYTJiMmQwZjhhNWE3ZDg5YTc5Nzc2YSJ9"
+        },
+        {
+          "resource": "repo://src/main/java/com/ldiamond/dli/App.java#L55-L60",
+          "version": "repo-lines-v1:sha256:e4b16de5ae22a62fd478c9f97b585fb062309314fba0f11cb132772df78d60cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWE0YThmZWI0NDMzNmU0YjczMDU5YzQ1YWY3ZGQ0YzM4ZGFiOGRkN2MzZDYxMzc2ZTBlZGIzZjAwNzllMzMxZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQ0YWNhNWEzNTg4ODQ1YzU1YzY0YjZmZTU1MWQ1NjkyMjk3ZjZiMGFmY2QxOTU3MTAzMTFjYzliMDRkYTcwZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFmYjA4NjA5NTJjMTBmZTVjNDkzYTRlOGY5NTc0ODk1NmVjMDkzNDdhOTE4OGI5MTA0NmI4ODM1YjFkMDJlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWZlNjc4ZGYzYWMzN2NmMTViODNmZDBkODg2MTVjMjYxNDMwZDJjMmNhZjAzMmIyYTY5ZGRmNWIxNDM0ODBmOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe112a0f94da49b5b1c6ce5997f44a51",
+      "statement": "The CALM system node records the project version 0.2.0 in its metadata, matching the version declared in build.gradle.",
+      "evidence": [
+        {
+          "resource": "repo://build.gradle#L9-L10",
+          "version": "repo-lines-v1:sha256:b85397c95aa56b0943c2c7e4f9543c53bb960c33c14f6354156ac9566f6f1864:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTlmMzcyMDlhNDM3YWJjNmVkYmFjMWNlOTgzZjU3YTZkYTU3ODRiMzAwYmM4NTgxNGJmMWI3OWFmOTFmYWQwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA0NmYxM2IyMDM4MzY3MWMyYThlOTFiMDFlNTQ5ZDA4YTUwMjMxZjU4NzA5MzI0ODgzZWYwODNkYTBiYjA4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTExYWM2MThiNzYxYjNlMmMyOTE0MjljODE0ZmM2NDIwYzdkOTQ0Yzk5ZmY5MTkyN2MwYzNiYWEwMDRlNmFlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2RiMjZhZDllZTg5N2IzNDFjZGU4YmMyMGJlNjk4NzQ1MTk2ODZhOWE1YTU2ZDQxYmY1MzEzNjliNzg0NmUwOCJ9"
+        },
+        {
+          "resource": "repo://calm.json#L4-L12",
+          "version": "repo-lines-v1:sha256:5225e66c3c6201b26c7ef4c8e7465bba3a18163e8f693c6b5d0d0d7f25bf5866:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjljYTg5MWJmZjdhYzFmN2NlYWFlNDBlZjA1MTA2NmJlOWVmZTQ3YjRlNDI4MWU4NmMzMTliZTJjNTVlYmNlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBkZDU0Nzc1MDNlYmVmNTM1ZjE4YzI0OGVhNDk1Y2ZjYjg0OGJmMzAxOTAwYWUxZGY0NzVhMzRhNjM5ZDIxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2JkYmE1ODdjZTA0NGRkNWFjYTJhZTFmZWQwMzcxODY0ZmRiOGY3MDMzN2QxNTczOWViMzFjMjQ0MTFlY2FjYSJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.8.0",
-    "at": "2026-11-06T02:25:40.585Z"
+    "at": "2026-12-23T01:56:43.861Z"
   }
 }
